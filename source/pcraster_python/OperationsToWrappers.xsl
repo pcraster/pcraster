@@ -43,7 +43,7 @@ import pcraster
         </xsl:otherwise>
       </xsl:choose>
     </xsl:for-each>
-      
+
 <xsl:text>
 
 def ifthen(arg1, arg2):
@@ -68,7 +68,7 @@ def ifthen(arg1, arg2):
         results.append(_pcraster._rte().releasePopField())
         return results[0]
     except RuntimeError as exception:
-        raise RuntimeError("ifthen: %s" % (str(exception)))
+        raise RuntimeError(f"ifthen: {exception}")
 
 
 def ifthenelse(arg1, arg2, arg3):
@@ -94,7 +94,7 @@ def ifthenelse(arg1, arg2, arg3):
         results.append(_pcraster._rte().releasePopField())
         return results[0]
     except RuntimeError as exception:
-        raise RuntimeError("ifthenelse: %s" % (str(exception)))
+        raise RuntimeError(f"ifthenelse: {exception}")
 
 
 def maptotal(arg1):
@@ -105,8 +105,8 @@ def maptotal(arg1):
             arg1 = _pcraster._newNonSpatialField(arg1)
         return _pcraster._maptotal(arg1)
     except RuntimeError as exception:
-        raise RuntimeError("maptotal: %s" % (str(exception)))
-        
+        raise RuntimeError(f"maptotal: {exception}")
+
 
 def timeinputscalar(arg1, arg2, arg3=None):
     try:

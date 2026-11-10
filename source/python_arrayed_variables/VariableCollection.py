@@ -5,7 +5,7 @@ import pcraster
 import pcraster.collection
 
 
-class ValueFromParameterTable(object):
+class ValueFromParameterTable:
     """
     Class to be used for initialisation of collection indices from an external parameter file
 
@@ -129,7 +129,7 @@ class ValueFromParameterTable(object):
                 keyDict[key] = tmp
 
 
-class ValueTimeoutputTimeseries(object):
+class ValueTimeoutputTimeseries:
     """
     Class to be used in initialisation of collection variables for timeseries output
     Parameters:
@@ -159,7 +159,7 @@ class ValueTimeoutputTimeseries(object):
         return pcraster.framework.TimeoutputTimeseries(varName, self._model, self._idMap, self._noHeader)
 
 
-class VariableCollection(object):
+class VariableCollection:
     """
     Creating arrayed variables
 

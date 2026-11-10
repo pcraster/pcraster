@@ -1,6 +1,6 @@
 
 
-class DynamicBase(object):
+class DynamicBase:
     """
     Base class for DynamicModel framework class.
 

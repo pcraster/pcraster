@@ -4,7 +4,7 @@ from pcraster.framework import *
 from pcraster.collection import *
 import random
 
-class ParameterFileModel(object):
+class ParameterFileModel:
   def __init__(self, cloneMap):
     setclone(cloneMap)
 

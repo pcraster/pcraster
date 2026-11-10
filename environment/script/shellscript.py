@@ -16,7 +16,7 @@ import traceback
 # returning 0).
 #
 # \todo      Improve message printing, using different streams
-class ShellScript(object):
+class ShellScript:
 
     # Constructor.
     #

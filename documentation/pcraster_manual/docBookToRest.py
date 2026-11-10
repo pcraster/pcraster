@@ -16,7 +16,7 @@ def openFile(fileName, perm):
   return file(fileName, perm)
 
 
-class Element(object):
+class Element:
 
   ids = []
 
@@ -544,7 +544,7 @@ class Chapter(Element):
 
 class Synopsis(Element):
 
-  class Operation(object):
+  class Operation:
     def __init__(self,
       names,
       inputs,
@@ -583,7 +583,7 @@ class Synopsis(Element):
         ", ".join(self.names),
         ", ".join(parameter.asRest() for parameter in self.inputs))
 
-  class Parameter(object):
+  class Parameter:
     def __init__(self,
       name,
       dataType,

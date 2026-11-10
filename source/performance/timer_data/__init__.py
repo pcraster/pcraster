@@ -43,7 +43,7 @@ def dataset_pathname(
         string_by_type[type_], kind, extension_by_format[format_]))
 
 
-class TimerData(object):
+class TimerData:
 
     nr_rows = 6000
     nr_cols = 80000

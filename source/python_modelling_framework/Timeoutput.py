@@ -5,7 +5,7 @@ import os
 from decimal import Decimal
 
 
-class TimeoutputTimeseries(object):
+class TimeoutputTimeseries:
     """
     Class to create pcrcalc timeoutput style timeseries
     """

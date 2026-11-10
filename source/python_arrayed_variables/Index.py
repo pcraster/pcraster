@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-class Index(object):
+class Index:
     """
     This class introduces the index type
 

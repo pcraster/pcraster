@@ -10,7 +10,7 @@ except ImportError as error:
     raise SystemExit
 
 
-class WeakCallback (object):
+class WeakCallback :
     """A Weak Callback object that will keep a reference to
     the connecting object with weakref semantics.
 

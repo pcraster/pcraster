@@ -1,6 +1,6 @@
 
 
-class StaticBase(object):
+class StaticBase:
     """
     Base class for StaticModel framework class.
 

@@ -2,7 +2,7 @@
 from . import frameworkBase
 
 
-class EnKfBase(object):
+class EnKfBase:
     def __init__(self):
         if self.__class__ is EnKfBase:
             raise NotImplementedError

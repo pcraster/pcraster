@@ -1,6 +1,6 @@
 
 
-class ParticleFilterBase(object):
+class ParticleFilterBase:
     def __init__(self):
         if self.__class__ is ParticleFilterBase:
             raise NotImplementedError

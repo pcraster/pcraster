@@ -1,11 +1,11 @@
-class Argument(object):
+class Argument:
 
     def __init__(self,
             value_scale):
         self.value_scale = value_scale
 
 
-class Operation(object):
+class Operation:
 
     def __init__(self,
             name,

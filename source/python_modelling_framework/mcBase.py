@@ -1,6 +1,6 @@
 
 
-class MonteCarloBase(object):
+class MonteCarloBase:
     def __init__(self):
         if self.__class__ is MonteCarloBase:
             raise NotImplementedError

@@ -5,7 +5,7 @@ import pcraster
 import testcase
 
 
-class TestClass(object):
+class TestClass:
     def __init__(self):
         self.val = 5.3
         self.field = pcraster.readmap(os.path.join("validated", "sin_Result.map"))

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 ## \file
 # This file contains code that deals with CMake.
 

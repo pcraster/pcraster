@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pcraster
 from . import frameworkBase
 from . import mcBase

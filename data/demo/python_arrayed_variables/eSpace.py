@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 # NEW DEMO dd 27 oct 2009 and on
 

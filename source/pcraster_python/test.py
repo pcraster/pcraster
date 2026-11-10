@@ -1,5 +1,4 @@
 #!/usr/bin/env pcrPython.sh
-# -*- coding: utf-8 -*-
 
 import os, math, string, unittest, warnings, pathlib, sys, tempfile
 import testcase, testexamples, testNumPy, testPickle, test_cellvalue, testPCRaster, test_aguila

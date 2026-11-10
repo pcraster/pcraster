@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pcraster._pcraster as pcr
 from . import dynamicBase
 

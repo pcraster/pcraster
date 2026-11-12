@@ -36,7 +36,7 @@ public:
 
                    ReadWriteData               (
                         StoredAsT **data, size_t nrRows, size_t nrCols);
-                   
+
                    ReadWriteData               (const ReadWriteData&) = delete;
 
            ~ReadWriteData              () override = default;

@@ -19,7 +19,9 @@
   >
     <xsl:text># &doNotEdit;
 import pathlib
+
 import pcraster._pcraster as _pcraster
+
 import pcraster
 </xsl:text>
 <!--
@@ -48,17 +50,17 @@ import pcraster
 
 def ifthen(arg1, arg2):
     try:
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
-        if isinstance(arg1, str) or isinstance(arg1, pathlib.PurePath):
+        if isinstance(arg1, (str, pathlib.PurePath)):
             arg1 = _pcraster.readmap(arg1)
-        elif (isinstance(arg1, int) or isinstance(arg1, float)) and not arg2.isSpatial():
+        elif (isinstance(arg1, (int, float))) and not arg2.isSpatial():
             arg1 = pcraster.spatial(pcraster.boolean(arg1))
         elif isinstance(arg1, pcraster.Field) and not arg2.isSpatial():
             arg1 = pcraster.spatial(pcraster.boolean(arg1))
-        elif isinstance(arg1, int) or isinstance(arg1, float):
+        elif isinstance(arg1, (int, float)):
             arg1 = _pcraster._newNonSpatialField(arg1)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_IFTHEN)
         results = []
@@ -73,17 +75,17 @@ def ifthen(arg1, arg2):
 
 def ifthenelse(arg1, arg2, arg3):
     try:
-        if isinstance(arg1, str) or isinstance(arg1, pathlib.PurePath):
+        if isinstance(arg1, (str, pathlib.PurePath)):
             arg1 = _pcraster.readmap(arg1)
-        elif isinstance(arg1, int) or isinstance(arg1, float):
+        elif isinstance(arg1, (int, float)):
             arg1 = _pcraster._newNonSpatialField(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
-        if isinstance(arg3, str) or isinstance(arg3, pathlib.PurePath):
+        if isinstance(arg3, (str, pathlib.PurePath)):
             arg3 = _pcraster.readmap(arg3)
-        elif isinstance(arg3, int) or isinstance(arg3, float):
+        elif isinstance(arg3, (int, float)):
             arg3 = _pcraster._newNonSpatialField(arg3)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_IFTHENELSE)
         results = []
@@ -99,9 +101,9 @@ def ifthenelse(arg1, arg2, arg3):
 
 def maptotal(arg1):
     try:
-        if isinstance(arg1, str) or isinstance(arg1, pathlib.PurePath):
+        if isinstance(arg1, (str, pathlib.PurePath)):
             arg1 = _pcraster.readmap(arg1)
-        elif isinstance(arg1, int) or isinstance(arg1, float):
+        elif isinstance(arg1, (int, float)):
             arg1 = _pcraster._newNonSpatialField(arg1)
         return _pcraster._maptotal(arg1)
     except RuntimeError as exception:
@@ -111,9 +113,9 @@ def maptotal(arg1):
 def timeinputscalar(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTSCALAR)
         results = []
@@ -129,9 +131,9 @@ def timeinputscalar(arg1, arg2, arg3=None):
 def timeinputdirectional(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTDIRECTIONAL)
         results = []
@@ -147,9 +149,9 @@ def timeinputdirectional(arg1, arg2, arg3=None):
 def timeinputboolean(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTBOOLEAN)
         results = []
@@ -165,9 +167,9 @@ def timeinputboolean(arg1, arg2, arg3=None):
 def timeinputldd(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTLDD)
         results = []
@@ -183,9 +185,9 @@ def timeinputldd(arg1, arg2, arg3=None):
 def timeinputnominal(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTNOMINAL)
         results = []
@@ -201,9 +203,9 @@ def timeinputnominal(arg1, arg2, arg3=None):
 def timeinputordinal(arg1, arg2, arg3=None):
     try:
         arg1 = _pcraster._DataStorageId(arg1)
-        if isinstance(arg2, str) or isinstance(arg2, pathlib.PurePath):
+        if isinstance(arg2, (str, pathlib.PurePath)):
             arg2 = _pcraster.readmap(arg2)
-        elif isinstance(arg2, int) or isinstance(arg2, float):
+        elif isinstance(arg2, (int, float)):
             arg2 = _pcraster._newNonSpatialField(arg2)
         operator = _pcraster._major2op(_pcraster._MAJOR_CODE.OP_TIMEINPUTORDINAL)
         results = []
@@ -224,7 +226,7 @@ def timeinputordinal(arg1, arg2, arg3=None):
 #include "major_op.h"
 #define INCLUDED_MAJOR_OP
 #endif
-pb::native_enum&lt;MAJOR_CODE&gt;(module, "_MAJOR_CODE", "enum.Enum")&#xA;</xsl:text>
+nb::enum_&lt;MAJOR_CODE&gt;(module, "_MAJOR_CODE")&#xA;</xsl:text>
     <xsl:for-each select="Operation[@syntax!='None'] | Operation[@name='if']">
       <xsl:variable name="operation" select="."/>
       <xsl:for-each select="$operation/Result">
@@ -239,7 +241,6 @@ pb::native_enum&lt;MAJOR_CODE&gt;(module, "_MAJOR_CODE", "enum.Enum")&#xA;</xsl:
         <xsl:value-of select="concat('  .value(&quot;', $opcode, '&quot;, ', $opcode, ')&#xA;')"/>
       </xsl:for-each>
     </xsl:for-each>
-    <xsl:text>  .finalize()&#xA;</xsl:text>
     <xsl:text> ;&#xA;</xsl:text>
   </xsl:document>
 </xsl:template>

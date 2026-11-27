@@ -1,4 +1,3 @@
-# static model
 import pcraster as pcr
 import pcraster.framework as pcrfw
 
@@ -14,14 +13,14 @@ class RunoffModel(pcrfw.StaticModel):
 
         # create an infiltration capacity map (mm/6 hours), based on the
         # soil map
-        self.infiltrationCapacity = pcr.lookupscalar("infilcap.tbl", "soil.map")
-        self.report(self.infiltrationCapacity, "infilcap")
+        self.infiltration_capacity = pcr.lookupscalar("infilcap.tbl", "soil.map")
+        self.report(self.infiltration_capacity, "infilcap")
 
         # generate the local drain direction map on basis of the elevation map
         self.ldd = pcr.lddcreate("dem.map", 1e31, 1e31, 1e31, 1e31)
         self.report(self.ldd, "ldd")
 
 
-myModel = RunoffModel("mask.map")
-stModelFw = pcrfw.StaticFramework(myModel)
-stModelFw.run()
+static_model = RunoffModel("mask.map")
+static_framework = pcrfw.StaticFramework(static_model)
+static_framework.run()

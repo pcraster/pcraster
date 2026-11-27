@@ -7,6 +7,8 @@ set(SPHINX_SOURCES
     # TodoList.rst
     index.rst
     # some demo example scripts included in the documentation
+    template_static.py
+    template_dynamic.py
     montecarloStatic.py
     ../../data/demo/python_modelling_framework/deterministic/runoff.py
     ../../data/demo/python_modelling_framework/deterministic/runoffStatic.py

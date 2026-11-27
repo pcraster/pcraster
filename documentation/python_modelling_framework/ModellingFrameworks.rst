@@ -45,47 +45,22 @@ with :math:`Z`, the model state variables; :math:`I`, inputs; :math:`P`, paramet
 
 Static model template
 ^^^^^^^^^^^^^^^^^^^^^
-The following script shows the minimal user class that fulfills the requirements for the static framework:
+The following script shows the minimal user class that fulfills the requirements for the static framework.
+In the class of the model the `inital` method must be implemented by the modeller, this method contains the static section of the user model.
+The model class is executed by the static modelling framework.
 
-.. code-block:: python
+.. literalinclude:: template_static.py
+   :language: python
 
-   # userModel.py
-   import pcraster.framework as pcrfw
-
-   class UserModel(pcrfw.StaticModel):
-       def __init__(self):
-           pcrfw.StaticModel.__init__(self)
-
-       def initial(self):
-           pass
-
-In the class of the user model the following method must be implemented:
-
-.. py:method:: initial()
-
-   This method contains the static section of the user model.
-
-The model class can be executed with the static framework as follows:
-
-.. code-block:: python
-
-   # runScript.py
-   import pcraster.framework as pcrfw
-   import userModel
-
-   myModel = userModel.UserModel()
-   staticModel = pcrfw.StaticFramework(myModel)
-   staticModel.run()
-
-To run the model execute
+To run the model execute e.g.
 
 .. highlight:: bash
 
 ::
 
-  python runScript.py
+  python script.py
 
-The script `runScript.py` creates an instance of the user model which is passed to the static framework afterwards. `staticModel.run()` executes the initial section of the user model.
+The script `script.py` creates an instance of the user model which is passed to the static framework afterwards. `static_framework.run()` executes the initial section of the user model.
 
 .. CW add: Note that this minimal setup does not do anything;
 .. <function>pass</function> is the Python stub for not doing anything. In reality there will be modelling code at the spots of the <function>pass</function> statement.
@@ -100,7 +75,7 @@ The following example shows the static version of the demo script. PCRaster oper
 
 .. literalinclude:: ../../data/demo/python_modelling_framework/deterministic/runoffStatic.py
    :language: python
-   :linenos:
+..    :linenos:
 
 Setting the map attributes (e.g. number of rows and columns and cellsize) is done by using `setclone` in the constructor of the model class.
 
@@ -152,47 +127,14 @@ The dynamic modelling framework executes :math:`f` using the following scheme (i
 
 Dynamic model template
 ^^^^^^^^^^^^^^^^^^^^^^
-The following script shows the minimal user class that fulfills the requirements for the dynamic framework:
+The following script shows the minimal user class that fulfills the requirements for the dynamic framework.
+In the class of the user model the following two methods must be implemented:
+the `initiial` method containing the code to initialise variables used in the model, and
+the `dynamic` method containing the implementation of the dynamic section of a model.
+The model class is executed by the dynamic modelling framework.
 
-.. code-block:: python
-
-   # userModel.py
-   import pcraster.framework as pcrfw
-
-
-   class UserModel(pcrfw.DynamicModel):
-       def __init__(self):
-           pcrfw.DynamicModel.__init__(self)
-
-       def initial(self):
-           pass
-
-       def dynamic(self):
-           pass
-
-In the class of the user model the following methods must be implemented:
-
-.. py:method:: initial()
-   :noindex:
-
-   This method contains the code to initialise variables used in the model.
-
-.. py:method:: dynamic()
-
-   This method contains the implementation of the dynamic section of the user model.
-
-Applying the model to the dynamic framework is done by:
-
-.. code-block:: python
-
-   # runScript.py
-
-   import pcraster.framework as pcrfw
-   import userModel
-
-   myModel = userModel.UserModel()
-   dynModel = pcrfw.DynamicFramework(myModel, 50)
-   dynModel.run()
+.. literalinclude:: template_dynamic.py
+   :language: python
 
 To run the model execute
 
@@ -200,9 +142,9 @@ To run the model execute
 
 ::
 
-  python runScript.py
+  python script.py
 
-The script `runScript.py` creates an instance of the user model which is passed to the dynamic framework. The number of time steps is given as second argument to the framework constructor.
+The script `script.py` creates an instance of the user model which is passed to the dynamic framework. The number of time steps is given as second argument to the framework constructor.
 
 Example
 ^^^^^^^

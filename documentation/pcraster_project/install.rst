@@ -14,6 +14,7 @@ Installing PCRaster
 -------------------
 
 After setting up conda you can create a new environment and install PCRaster.
+Make sure you do not have an environment activated, and always use the conda-forge channel when installing further packages into your PCRaster environment.
 
 To only install the latest PCRaster version use:
 
@@ -25,9 +26,9 @@ For installing PCRaster including additional software packages used in our `on-s
 
 .. code-block:: console
 
-   conda create --name pcraster -c conda-forge --override-channels -y pcraster campo=0.3.5 lue spyder spyder-terminal spotpy qgis
+   conda create --name pcraster -c conda-forge --override-channels -y pcraster campo lue spyder spyder-terminal spotpy qgis
 
-Always use the conda-forge channel when installing further packages into your PCRaster environment.
+
 
 
 .. note::
@@ -70,14 +71,8 @@ Afterwards start Python:
 Import the PCRaster module, print the version number and afterwards create a raster with 6 rows, 4 columns, cell length 1 and 0, 0 as origin.
 Fill the entire raster with random values drawn from a uniform distribution and display the result:
 
-
-.. code-block:: python
-
-   import pcraster as pcr
-
-   pcr.__version__
-   pcr.setclone(6, 4, 1, 0, 0)
-   pcr.aguila(pcr.uniform(1))
+.. literalinclude:: python.inc
+   :language: python-console
 
 You will see that Aguila is displaying the map:
 
@@ -90,28 +85,8 @@ You can also test the PCRaster command line applications.
 Exit the Python interpreter and type ``pcrcalc``.
 The usage information will be shown:
 
-
-.. code-block:: console
-
-   (pcraster) $ pcrcalc
-   pcrcalc 4.4.2 (linux/x86_64)
-    USAGE: pcrcalc [options] "expression"
-    or     pcrcalc [options] -f scriptFile
-     ( or #!: pcrcalc -F [options]+)
-    other flags:
-     s #  : set seed (integer > 0) for random generator
-            default is based on current time
-     b f  : overrule script bindings
-     1    : update timeseries files at end of each timestep
-     r f  : set run directory
-     d f  : debug mode, check MV creation on assignment
-             comparing against clone or areamap boolean mask
-     c    : strict Case significant filename check (Unix portability)
-     p    : print profile information
-     m    : optimize with areamap MV compression
-     l    : use less memory but more temporary disk storage
-     t    : test argument substitution
-
+.. literalinclude:: pcrcalc.inc
+   :language: console
 
 
 Troubleshooting

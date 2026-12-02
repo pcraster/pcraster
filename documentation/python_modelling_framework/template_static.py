@@ -2,9 +2,9 @@ import pcraster as pcr
 import pcraster.framework as pcrfw
 
 
-class StaticTemplate(pcrfw.DynamicModel):
+class StaticTemplate(pcrfw.StaticModel):
     def __init__(self, clone):
-        pcrfw.DynamicModel.__init__(self)
+        pcrfw.StaticModel.__init__(self)
         pcr.setclone(clone)
 
     def initial(self):
